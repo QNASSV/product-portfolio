@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../style.css"><title>eBUY-导购评测报告</title><main><a href="../index.html">← eBUY 项目首页</a>
-<h1> eBUY 导购评测 · 2026-12-03</h1>
+<h1> eBUY 导购评测</h1>
 <h2> 范围与判分</h2>
 <p>参考 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 的 Agent 评测实践</a>，先记录每题预期，再以独立会话调用本机真实买家接口，将最终回答、持久化商品卡和工具轨迹与商品目录核对。首次运行 8 个不同问题，另外重复 2 题；随后围绕一个失败现象追加 4 个诊断试次。并发度 2，每题新会话，运行记录显示 deepseek-flash。商品目录为 3 个不同商品、4 个 SKU 卡位。原始记录保留题目、预期、答案、卡片、检索条件、命中 ID、run_id 和耗时。无买家订单或商品改动。</p>
 <p>文字通过指回答满足该题预期。明确告诉用户某商品超预算，可以作为解释；严格预算题另外检查有没有挂出超预算的普通商品卡，这一项是核对输出后单列的产品体验口径。合并通过要求文字及卡片同时合格。未逐句核验所有附加描述，不能将文字通过率解释为事实准确率。</p>
