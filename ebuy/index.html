@@ -30,41 +30,31 @@
 <button class="note" aria-expanded="false" aria-controls="memo"><span>为什么选它？</span><small>翻看批注 ↗</small></button>
 <div id="memo" hidden><b>一条要求，一个偏好</b><p>129 元，离预算上限还差 21 元。至于“安静”，商品的静音描述能帮我们挑出候选，但没有实测数据，就不能保证同事听不见。</p><small>再点标签收起</small></div>
 </div></div>
-<section id="tour" class="showcase"><div class="by">01　/　主要功能</div><h2>买东西时，eBUY 能帮什么忙？</h2>
-<div id="featureNav" role="group" aria-label="切换主要功能"></div>
+<section id="tour" class="showcase"><div class="by">01　/　主要功能</div><h2>买东西时，eBUY 能帮什么忙？</h2><p>从这只鼠标说起。还没选定型号时，买家关心哪款适合自己。选出几款后，问题就变成了差多少钱、能不能用、刚才的价格还算不算数。</p><div id="featureNav" role="group" aria-label="切换主要功能"></div>
 <div class="demoSpread" aria-live="polite"><div id="scenario"></div><div id="example"></div></div>
-<div class="pager"><small>根据买家端用例和测试商品资料绘制</small><button id="nextFeature">下一项 →</button></div></section><section id="agent-architecture"><div class="by">02　/　Agent 架构</div><h2>一句选购需求，怎样变成商品推荐？</h2><p>以“办公室用，安静点，150 元以内的鼠标”为例。导购先判断该查什么，再根据货架返回的信息决定要不要继续查。最后，文字解释推荐依据，商品卡让买家查看具体款式。</p><div class="architecture agentmap">
+<div class="pager"><small>根据买家端用例和测试商品资料绘制</small><button id="nextFeature">下一项 →</button></div></section><section id="agent-architecture"><div class="by">02　/　Agent 架构</div><h2>一句选购需求，怎样变成商品推荐？</h2><p>回到开头那条推荐。导购凭什么选中 129 元的 Quiet Mouse S？价格要查在售商品，静音要看商品说明。这两条依据，分别决定它能不能入选、为什么值得看。</p><div class="architecture agentmap">
 <div class="band"><div class="layer">Workflow 编排层<small>理解这次选购</small></div><div class="nodes"><div class="node"><b>记忆读取</b><span>新会话，从原话开始</span></div><div class="node"><b>意图识别</b><span>想按用途和预算选购</span></div><div class="node"><b>任务路由</b><span>进入商品导购流程</span></div></div></div>
 <div class="band"><div class="layer">ReAct 执行层<small>查商品，按需再查</small></div><div class="cycle"><div class="nodes tools4"><div class="node"><b>模型决策</b><span>需要先查在售商品</span></div><div class="node"><b>工具调用</b><span>调用商品搜索工具</span></div><div class="node"><b>商品检索</b><span>找到 Quiet Mouse S</span></div><div class="node"><b>筛选重排</b><span>保留符合条件的候选</span></div></div><div class="backflow"><b>↶　结果回传</b>　模型读到售价和静音按键说明，有了推荐依据。</div></div></div>
-<div class="band"><div class="layer">输出层<small>分别处理文字和卡片</small></div><div class="nodes ends"><div class="node"><b>文字回答</b><span>解释办公场景下的推荐理由</span></div><div class="node"><b>商品卡输出</b><span>按商品编号展示 129 元鼠标</span></div></div></div></div><p><strong>为什么分成三层？</strong> 读取记忆、识别意图和分配任务有固定顺序。查商品需要留出灵活性，第一次没找到时，模型可以换条件再查。到了输出环节，文字可以解释某款商品为什么超价，推荐卡却必须遵守预算。</p><a href="?case=04#runs">看商品检索漏选案例 ↓</a>　<a href="?case=03#runs">看商品卡超价案例 ↓</a></section><section class="screens"><div><div class="by">03　/　买家端实拍</div><h2>用自己的话开始选购</h2><p>首页把常见问题摆在输入框上方。想逛逛，可以从推荐问题开始。已有具体需求，就直接打字或用语音说出来。</p><div id="caption" aria-live="polite"><h3>先说想买什么</h3><p>“办公室用，安静一点，150 元以内。”输入时可以把用途、偏好和预算放在同一句话里。</p></div><div id="views"><button aria-pressed="true">导购首页</button><button aria-pressed="false">键盘选购对话</button></div><a href="买家端界面与流程.html">查看买家端界面与流程 ↗</a></div><button id="zoom" aria-label="放大手机实拍"><img src="资料/buyer-home.png" alt="导购首页"><small>点击放大 ↗</small></button></section>
+<div class="band"><div class="layer">输出层<small>分别处理文字和卡片</small></div><div class="nodes ends"><div class="node"><b>文字回答</b><span>解释办公场景下的推荐理由</span></div><div class="node"><b>商品卡输出</b><span>按商品编号展示 129 元鼠标</span></div></div></div></div><p><strong>模型可以换个搜法，不能替买家改预算。</strong>找不到合适的商品时，导购可以再查一次。仍然没有匹配项，就该把决定交还给买家。</p></section><section class="screens"><div><div class="by">03　/　买家端实拍</div><h2>同样是 150 元，换成机械键盘呢？</h2><p>鼠标有符合预算的款式。换到机械键盘，测试货架上没有一款同时符合品类和价格要求。下面是买家端当时的对话。</p><div id="caption" aria-live="polite"><h3>先说想买什么</h3><p>买家可以从首页的推荐问题开始，也可以直接输入品类和预算，或用语音描述需求。</p></div><div id="views"><button aria-pressed="true">导购首页</button><button aria-pressed="false">键盘选购对话</button></div><a href="买家端界面与流程.html">查看买家端界面与流程 ↗</a></div><button id="zoom" aria-label="放大手机实拍"><img src="资料/buyer-home.png" alt="导购首页"><small>点击放大 ↗</small></button></section>
 <dialog><button aria-label="关闭大图">×</button><img alt="手机端实拍大图"></dialog>
-<section><div class="by">04　/　用户分层</div><h2>同样买键盘，四种问法，四种帮法。</h2>
-<p>有人只想不打扰室友，有人已经开始比较轴体。我按买家这次想做的决定来设计回答。点开下面的问法，可以对照每种情景的设计取舍。</p>
-<div class="split"><div id="questions"></div><div id="answer" aria-live="polite"></div></div>
-<p>这四种问法是我用来推敲方案的情景。同一个人买熟悉的手机会直接报型号，换到陌生的键盘，也可能只说一句“别吵到室友”。</p>
-<a href="用户旅程图.html">沿着一次选购看用户旅程 ↗</a></section>
+<section><div class="by">04　/　用户分层</div><h2>买键盘，先问用途还是先讲参数？</h2>
+<p>如果只是怕打扰室友，换一种键盘也许可以接受。如果买家在意某种轴体的手感，换品类可能就偏离了需求。下面四种问法，分别对应四种选购情景。</p><div class="split"><div id="questions"></div><div id="answer" aria-live="polite"></div></div>
+<p>同一个人也会在这几种状态之间切换。拿第一种问法来说，买家已经说了“宿舍用，想安静一点”。要是静音款超了预算，导购还得弄清楚，150 元是大致预算，还是一分都不能超的上限。</p><a href="用户旅程图.html">沿着一次选购看用户旅程 ↗</a></section>
 <section id="tradeoff"><div class="by">05　/　推荐取舍</div>
-<h2>更安静的那把贵了 9 元，推不推？</h2>
-<p>假设刚才那位住校的买家又补了一句预算要求。货架上有两把键盘，一把 149 元，没标按键噪声。另一把 159 元，有静音按键说明。</p>
-<div class="choices"><div><small>买家说</small><h3>“最多 150 元。”</h3><strong>只列 149 元这把</strong><p>价格符合要求，但还不知道敲起来有多响。建议买家先听试音或查看评价。159 元那把不放进推荐卡。</p></div>
+<h2>静音款超预算 9 元，推不推？</h2><p>为了看清预算措辞会怎样改变推荐，我给刚才的宿舍场景设了两款假想商品。149 元的键盘没有标注噪声，159 元的键盘标了静音按键。商品不变，只改买家的一句话。</p><div class="choices"><div><small>买家说</small><h3>“最多 150 元。”</h3><strong>只列 149 元这把</strong><p>价格符合要求，但还不知道敲起来有多响。建议买家先听试音或查看评价。159 元那把不放进推荐卡。</p></div>
 <div><small>买家说</small><h3>“150 元左右，安静更重要。”</h3><strong>先问能否多花 9 元</strong><p>告诉买家 159 元那把多了静音按键说明，再问是否愿意一起比较。即便商品标了静音，也不能保证室友听不见。</p></div></div>
-<p><b>我把这两种问法分开验收。</b>说了“最多”，就要逐张检查商品卡有没有超价。说了“左右”，就要看导购有没有说明差价，把选择留给买家。</p>
-<small>键盘价格为设计示例。下方用实际测过的鼠标题检查预算上限。</small>　<a href="?case=03#runs">查看鼠标超预算测试 ↓</a></section>
-<section id="evaluation"><div class="by">06　/　产品验证</div><h2>eBUY 的导购效果怎么验证？</h2>
-<h3>多轮选购 · 买家改了条件，导购跟得上吗？</h3>
-<p>买家先改预算，再说“就第二款”。我用同一批 200 个选购任务，对比直接使用原话和先补全上下文两种做法。每个任务都要核对选购目标、商品事实和操作结果。</p>
-<div class="taskCompare" aria-label="多轮选购任务达成率对照"><div>直接使用原话 <span><i style="width:75%"></i></span><b>150 / 200　75%</b></div><div>补全上下文 <span><i style="width:87%"></i></span><b>174 / 200　87%</b></div></div>
-<p>按项目汇总数据，补全上下文后多完成了 24 个任务，达成率提高了 12 个百分点。</p>
-<small>这组任务由模型生成、人工初审，部分数值经过调整。结果用于比较方案，不代表真实买家的成交率。</small><br><a href="模型评估方案.html">查看五项评测指标与判分方法 ↗</a>
-<h3 id="runs">单轮检查 · 回答和商品卡能对上吗？</h3>
-<p>这里单独检查每次回复。即使文字判断正确，只要商品卡违反买家的明确要求，这次也算失败。下面按回复次数计分，不能和上方按完整任务计算的达成率直接比较。</p>
-<p>8 道题共测了 10 次，其中 2 次是重复测试。文字回答有 9 次符合预期，连同商品卡一起核对，只有 7 次通过。下面的 3 次失败，分成两类。</p>
-<div class="rungrid"><div class="labels"><span>测试编号</span><b>只看文字</b><b>加上卡片</b></div><div id="marks"></div><div class="labels scores"><span>通过</span><b>9/10</b><b>7/10</b></div></div>
+<p><b>这两种回答要分开验收。</b>预算有弹性时，要看导购有没有先征求同意。预算有硬上限时，检查更直接，逐张对照商品卡上的价格就能判断。</p></section>
+<section id="evaluation"><div class="by">06　/　产品验证</div><h2>说了“最多”，商品卡也守得住吗？</h2><h3 id="runs">单轮检查 · 把上限从 129 元降到 128 元</h3><p>用开头那只售价 129 元的鼠标做对照。第 02 次，买家愿意出 129 元，商品卡可以保留。第 03、09 次，买家最多出 128 元，导购文字说超价了，卡片却还在。</p><p>这两次解释了下图中 9/10 和 7/10 的差距。8 道题共跑了 10 次，其中 2 次是重复测试。另一处失败发生在第 04 次，导购漏掉了一台在售手机。</p><div class="rungrid"><div class="labels"><span>测试编号</span><b>只看文字</b><b>加上卡片</b></div><div id="marks"></div><div class="labels scores"><span>通过</span><b>9/10</b><b>7/10</b></div></div>
 <div class="legend">点选一列查看记录　　✓ 通过　 × 未通过</div>
 <div class="issues" role="group" aria-label="选择要查看的排查记录"><button data-run="3">04　有手机却没搜到</button><button data-run="2">03、09　鼠标超预算</button></div>
 <div id="detail" aria-live="polite"></div>
-<a href="模型评估方案.html#local">查看单轮测试与故障分析 ↗</a></section>
-<section><div class="by">07　/　用户研究计划</div><h2>下一轮，看看买家怎么做决定。</h2><p>我想请 4 位近期买过东西的人，分别用普通货架和 AI 导购完成选购。拿到推荐后，先请他们指出自己会点哪件，再问哪条信息让他们做了决定。这样才知道，文字和商品卡各自在起什么作用。</p>
+<a href="模型评估方案.html#local">查看单轮测试与故障分析 ↗</a><h3>多轮选购 · 买家改了条件，导购跟得上吗？</h3>
+<p>单轮检查能发现一张卡有没有超价。可当买家先改预算，再说“就第二款”，导购还得记得新上限，并认准他指的是哪件商品。</p><p>我用同一批 200 个选购任务，对比直接使用原话和先补全上下文两种做法。每个任务都要核对选购目标、商品事实和操作结果。</p>
+<div class="taskCompare" aria-label="多轮选购任务达成率对照"><div>直接使用原话 <span><i style="width:75%"></i></span><b>150 / 200　75%</b></div><div>补全上下文 <span><i style="width:87%"></i></span><b>174 / 200　87%</b></div></div>
+<p>按项目汇总数据，补全上下文后多完成了 24 个任务，达成率提高了 12 个百分点。</p>
+<small>这组任务由模型生成、人工初审，部分数值经过调整。结果用于比较方案，不代表真实买家的成交率。</small><br><a href="模型评估方案.html">查看五项评测指标与判分方法 ↗</a>
+</section>
+<section><div class="by">07　/　用户研究计划</div><h2>买家最后会怎么选？</h2><p>前面的测试能检查系统有没有记住预算，却看不出买家是否真的理解推荐理由。我想把那两把键盘交给 4 位近期有购物经历的人，让他们分别用普通货架和 AI 导购做选择。</p><p>选 149 元那把的人，是否知道它缺少噪声信息？愿意多付 9 元的人，依据是商品说明，还是以为导购保证了静音？请他们指出决定性的那条信息，才能判断导购有没有把取舍讲清楚。</p>
 </section>
 <nav class="files" aria-label="项目交付物"><a href="体验分析报告.html"><small>01</small>体验分析报告 ↗</a><a href="用户研究方案.html"><small>02</small>用户研究方案 ↗</a><a href="用户旅程图.html"><small>03</small>用户旅程图 ↗</a><a href="竞品分析.html"><small>04</small>竞品分析 ↗</a><a href="产品需求文档.html"><small>05</small>产品需求文档 ↗</a><a href="模型评估方案.html"><small>06</small>模型评估方案 ↗</a><a href="买家端界面与流程.html"><small>07</small>买家端界面与流程 ↗</a></nav></div><script>(()=>{const $=s=>document.querySelector('.folio '+s);
 const note=$('.note');
@@ -103,7 +93,7 @@ choose('#marks',tests,([code,q],i)=>'<span>'+String(i+1).padStart(2,'0')+'</span
  const title=i===3?'按品类搜不到在售手机':mouse?'文字判断正确，商品卡超预算':'符合预期';
  $('#detail').innerHTML='<small>第 '+String(i+1).padStart(2,'0')+' 次　/　'+title+'</small><h3>“'+q+'”</h3>'+(i===3?phoneTrace:mouse?mouseTrace:'<p>商品卡　'+card+'　·　'+why+'</p>');
  for(const b of $('.issues').children)b.setAttribute('aria-pressed',String(b.dataset.run==='3'?i===3:mouse));
-},({'03':2,'04':3,'09':8})[new URLSearchParams(location.search).get('case')]??3);
+},({'03':2,'04':3,'09':8})[new URLSearchParams(location.search).get('case')]??2);
 for(const b of $('.issues').children)b.onclick=()=>$('#marks').children[Number(b.dataset.run)].click();
 [...$('#marks').children].forEach((b,i)=>b.setAttribute('aria-label','记录 '+(i+1)+'，文字'+(i===3?'未通过':'通过')+'，合并'+([2,3,8].includes(i)?'未通过':'通过')));
 choose('#questions',[
@@ -115,8 +105,9 @@ choose('#questions',[
 const pic=$('#zoom img'),dlg=$('dialog');
 [...$('#views').children].forEach((b,i)=>b.onclick=()=>{
  for(const a of $('#views').children)a.setAttribute('aria-pressed',String(a===b));
- pic.src='资料/buyer-'+(i?'keyboard-example':'home')+'.png';pic.alt=b.textContent;$('#caption').innerHTML=i?'<h3>找不到时，给买家下一步</h3><p>这次想买 150 元以内的机械键盘，货架上没有符合条件的商品。导购说明了原因，并让买家自己决定是否调整预算或换个品类。</p>':'<h3>先说想买什么</h3><p>“办公室用，安静一点，150 元以内。”输入时可以把用途、偏好和预算放在同一句话里。</p>';
+ pic.src='资料/buyer-'+(i?'keyboard-example':'home')+'.png';pic.alt=b.textContent;$('#caption').innerHTML=i?'<h3>找不到时，给买家下一步</h3><p>导购说明了为什么没找到，并给出两个选择，调整预算或换个品类。买家更愿意放宽哪一项，取决于他为什么想买机械键盘。</p>':'<h3>先说想买什么</h3><p>买家可以从首页的推荐问题开始，也可以直接输入品类和预算，或用语音描述需求。</p>';
 });
+$('#views').children[1].click();
 $('.device').onclick=()=>{dlg.querySelector('img').src=$('.device img').src;dlg.showModal()};$('#zoom').onclick=()=>{dlg.querySelector('img').src=pic.src;dlg.showModal()};
 dlg.onclick=()=>dlg.close();
 const features=[
